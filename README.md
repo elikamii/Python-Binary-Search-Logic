@@ -1,25 +1,34 @@
 # Python-Binary-Search-Logic
 def binary_search(arr, target):
-    low = 0
-    high = len(arr) - 1
+   def binary_search_recursive(arr, low, high, target):
+    """A recursive implementation of Binary Search."""
+    # Base case: target not present
+    if low > high:
+        return -1
 
-    while low <= high:
-        mid = (low + high) // 2
-        # Check if target is present at mid
-        if arr[mid] == target:
-            return mid
-        # If target is greater, ignore left half
-        elif arr[mid] < target:
-            low = mid + 1
-        # If target is smaller, ignore right half
-        else:
-            high = mid - 1
-            
-    return -1  # Target not found
+    mid = (low + high) // 2
 
-# Test with a sorted list
-data = [10, 20, 30, 40, 50, 60, 70]
-target_val = 40
+    # If element is present at the middle itself
+    if arr[mid] == target:
+        return mid
+    
+    # If element is smaller than mid, it can only be present in left subarray
+    elif arr[mid] > target:
+        return binary_search_recursive(arr, low, mid - 1, target)
+    
+    # Else the element can only be present in right subarray
+    else:
+        return binary_search_recursive(arr, mid + 1, high, target)
 
-result = binary_search(data, target_val)
-print(f"Target {target_val} found at index: {result}")
+# Test cases
+data = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+target = 23
+
+# Initial call
+result = binary_search_recursive(data, 0, len(data) - 1, target)
+
+print(f"Sorted Data: {data}")
+if result != -1:
+    print(f"✅ Target {target} found at index: {result}")
+else:
+    print(f"❌ Target {target} not found in list.")
